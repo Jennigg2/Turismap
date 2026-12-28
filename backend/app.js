@@ -4,6 +4,9 @@ const mongoose = require('mongoose');
 const debug = require('debug')('turismap:app');
 
 const usersRouter = require('./routes/users');
+const citiesRouter = require('./routes/cities');
+const neighbourhoodsRouter = require('./routes/neighbourhoods');
+const commentsRouter = require('./routes/comments');
 
 const app = express();
 
@@ -46,6 +49,9 @@ app.get('/health', (req, res) => {
 });
 
 app.use('/api/users', usersRouter);
+app.use('/api/cities', citiesRouter);
+app.use('/api/neighbourhoods', neighbourhoodsRouter);
+app.use('/api/comments', commentsRouter);
 
 app.use((req, res) => {
   res.status(404).json({

@@ -3,6 +3,8 @@ const jwt = require('jsonwebtoken');
 const rateLimit = require('express-rate-limit');
 const User = require('../models/User');
 const tokenVerify = require('../middleware/tokenVerify');
+const mongoose = require('mongoose');
+const Neighbourhood = require('../models/Neighbourhood');
 
 const router = express.Router();
 
@@ -154,6 +156,87 @@ router.get('/secure', tokenVerify, async (req, res, next) => {
       return res.status(404).json({ error: 'Usuario no encontrado' });
     }
     res.json({ data: user });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.get('/favorites', tokenVerify, async (req, res, next) => {
+  try {
+    const user = await User.findById(req.user.sub)
+      .populate({
+        path: 'favorites',
+        select: '-geometry',
+        populate: {
+          path: 'city',
+          select: 'slug name latestPeriod',
+        },
+      })
+      .lean();
+
+    if (!user) {
+      return res.status(404).json({ error: 'Usuario no encontrado' });
+    }
+
+    const favorites = (user.favorites || []).filter(Boolean);
+    res.json({ count: favorites.length, data: favorites });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.post('/favorites/:neighbourhoodId', tokenVerify, async (req, res, next) => {
+  try {
+    const { neighbourhoodId } = req.params;
+    if (!mongoose.isValidObjectId(neighbourhoodId)) {
+      return res.status(400).json({ error: 'Identificador de barrio no válido' });
+    }
+
+    const exists = await Neighbourhood.exists({ _id: neighbourhoodId });
+    if (!exists) {
+      return res.status(404).json({ error: 'Barrio no encontrado' });
+    }
+
+    const user = await User.findByIdAndUpdate(
+      req.user.sub,
+      { $addToSet: { favorites: neighbourhoodId } },
+      { returnDocument: 'after' }
+    );
+
+    if (!user) {
+      return res.status(404).json({ error: 'Usuario no encontrado' });
+    }
+
+    res.json({
+      message: 'Barrio añadido a favoritos',
+      favorites: user.favorites,
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.delete('/favorites/:neighbourhoodId', tokenVerify, async (req, res, next) => {
+  try {
+    const { neighbourhoodId } = req.params;
+    if (!mongoose.isValidObjectId(neighbourhoodId)) {
+      return res.status(400).json({ error: 'Identificador de barrio no válido' });
+    }
+
+    const user = await User.findByIdAndUpdate(
+      req.user.sub,
+      { $pull: { favorites: neighbourhoodId } },
+      { returnDocument: 'after' }
+    );
+
+    if (!user) {
+      return res.status(404).json({ error: 'Usuario no encontrado' });
+    }
+
+    res.json({
+      message: 'Barrio eliminado de favoritos',
+      favorites: user.favorites,
+    });
   } catch (err) {
     next(err);
   }
