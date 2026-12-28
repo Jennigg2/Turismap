@@ -3,7 +3,13 @@ const cors = require('cors');
 const mongoose = require('mongoose');
 const debug = require('debug')('turismap:app');
 
+const usersRouter = require('./routes/users');
+
 const app = express();
+
+if (process.env.NODE_ENV === 'production'){
+    app.set('trust proxy', 1);
+}
 
 app.use(cors());
 app.use(express.json());
@@ -39,6 +45,7 @@ app.get('/health', (req, res) => {
   });
 });
 
+app.use('/api/users', usersRouter);
 
 app.use((req, res) => {
   res.status(404).json({
@@ -48,6 +55,22 @@ app.use((req, res) => {
 
 app.use((err, req, res, next) => {
   debug('Error:', err.message);
+
+  if(err instanceof SyntaxError && err.status === 400 && 'body' in err){
+    return res.status(400).json({error: 'El JSON enviado no es válido' });
+  }
+  if(err.code ===11000){
+    const field = Object.keys(err.keyPattern || {})[0] || 'campo';
+    const label = 
+        field === 'username' ? 'nombre de usuario' : field === 'email' ? 'correo electronico' : field;
+    return res.status(409).json({
+        error: 'Ya existe una cuenta con ese ${label}',
+    });
+  }
+  if(err.name === 'ValidationError' || err.name === 'CastError'){
+    return res.status(400).json({ error: err.message });
+  }
+  
   const status = err.status || 500;
   const message =
     process.env.NODE_ENV === 'production' && status === 500
