@@ -7,6 +7,7 @@ import HomePage from './pages/HomePage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import FavoritesPage from './pages/FavoritesPage';
+import CityMapPage from './pages/CityMapPage';  
 
 function SectionPlaceholder({ title, description }) {
   return (
@@ -32,15 +33,7 @@ export default function App() {
           <Container className="flex-grow-1 pb-5">
             <Routes>
               <Route path="/" element={<HomePage />} />
-              <Route
-                path="/city/:slug"
-                element={
-                  <SectionPlaceholder
-                    title="Mapa coroplético por barrios"
-                    description="Esta pantalla la construiremos en el Paso 9 con Leaflet y la tabla buscable de barrios."
-                  />
-                }
-              />
+              <Route path="/city/:slug" element={<CityMapPage />} />
               <Route
                 path="/neighbourhood/:id"
                 element={

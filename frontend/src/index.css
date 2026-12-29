@@ -22,3 +22,78 @@ body {
   font-size: 0.78rem;
   color: #6c757d;
 }
+
+/* Mapa coroplético y leyenda */
+.turismap-map-container {
+  height: 520px;
+  width: 100%;
+  border-radius: 0.5rem;
+  z-index: 1;
+}
+
+@media (max-width: 991.98px) {
+  .turismap-map-container {
+    height: 380px;
+  }
+}
+
+.turismap-legend {
+  position: absolute;
+  bottom: 16px;
+  left: 12px;
+  z-index: 500;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.12);
+  min-width: 145px;
+}
+
+.turismap-legend-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  margin-right: 0.45rem;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.turismap-tooltip {
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.turismap-table-scroll {
+  max-height: 460px;
+  overflow: auto;
+}
+
+.turismap-table-scroll thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: #f8f9fa;
+  white-space: nowrap;
+}
+
+.turismap-sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.turismap-sortable:hover {
+  color: #0d6efd;
+}
+
+.turismap-row-selected {
+  background-color: rgba(13, 110, 253, 0.09) !important;
+}
+
+.turismap-row-hovered {
+  background-color: rgba(255, 193, 7, 0.12) !important;
+}

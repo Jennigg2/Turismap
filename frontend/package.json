@@ -10,8 +10,10 @@
   },
   "dependencies": {
     "bootstrap": "^5.3.9",
+    "leaflet": "^1.9.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "react-leaflet": "^4.2.1",
     "react-router-dom": "^6.30.6",
     "reactstrap": "^9.2.3"
   },
