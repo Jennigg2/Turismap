@@ -8,6 +8,7 @@ import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import FavoritesPage from './pages/FavoritesPage';
 import CityMapPage from './pages/CityMapPage';  
+import NeighbourhoodDetailPage from './pages/NeighbourhoodDetailPage';
 
 function SectionPlaceholder({ title, description }) {
   return (
@@ -34,15 +35,7 @@ export default function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/city/:slug" element={<CityMapPage />} />
-              <Route
-                path="/neighbourhood/:id"
-                element={
-                  <SectionPlaceholder
-                    title="Ficha del barrio"
-                    description="Esta pantalla la construiremos en el Paso 10 con las gráficas de evolución trimestral, la calculadora y los comentarios."
-                  />
-                }
-              />
+              <Route path="/neighbourhood/:id" element={<NeighbourhoodDetailPage />} />
               <Route
                 path="/hosts/:slug"
                 element={
