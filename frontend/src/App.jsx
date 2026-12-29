@@ -9,6 +9,8 @@ import RegisterPage from './pages/RegisterPage';
 import FavoritesPage from './pages/FavoritesPage';
 import CityMapPage from './pages/CityMapPage';  
 import NeighbourhoodDetailPage from './pages/NeighbourhoodDetailPage';
+import HostsPage from './pages/HostsPage';
+import ComparePage from './pages/ComparePage';
 
 function SectionPlaceholder({ title, description }) {
   return (
@@ -36,24 +38,8 @@ export default function App() {
               <Route path="/" element={<HomePage />} />
               <Route path="/city/:slug" element={<CityMapPage />} />
               <Route path="/neighbourhood/:id" element={<NeighbourhoodDetailPage />} />
-              <Route
-                path="/hosts/:slug"
-                element={
-                  <SectionPlaceholder
-                    title="Ranking de anfitriones"
-                    description="Esta pantalla la construiremos en el Paso 11 con filtros particular/empresa, búsqueda y paginación."
-                  />
-                }
-              />
-              <Route
-                path="/compare"
-                element={
-                  <SectionPlaceholder
-                    title="Comparador entre ciudades"
-                    description="Esta pantalla la construiremos en el Paso 11 comparando Madrid, Barcelona y Málaga."
-                  />
-                }
-              />
+              <Route path="/hosts/:slug" element={<HostsPage />} />
+              <Route path="/compare" element={<ComparePage />} />
               <Route
                 path="/favorites"
                 element={
